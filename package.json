@@ -1,0 +1,38 @@
+{
+  "name": "timesync-leave",
+  "version": "1.0.0",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "start:dev": "node --watch src/main.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init --skip-generate",
+    "prisma:push": "prisma db push",
+    "test": "npm run test:e2e",
+    "test:e2e": "cross-env NODE_ENV=test DATABASE_URL=file:./test.db prisma db push --skip-generate && cross-env NODE_ENV=test DATABASE_URL=file:./test.db jest --runInBand --config ./test/jest-e2e.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "TimeSync Leave take-home microservice foundation",
+  "dependencies": {
+    "@nestjs/common": "^11.1.19",
+    "@nestjs/core": "^11.1.19",
+    "@nestjs/platform-express": "^11.1.19",
+    "@nestjs/testing": "^11.1.19",
+    "@prisma/client": "^6.19.3",
+    "dotenv": "^17.4.2",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "supertest": "^7.2.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "jest": "^30.3.0",
+    "prisma": "^6.19.3"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}

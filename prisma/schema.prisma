@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum SnapshotSource {
+  MANUAL
+  HCM_BATCH
+  HCM_REALTIME
+}
+
+enum TimeOffRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  FAILED
+}
+
+enum SyncLogStatus {
+  SUCCESS
+  FAILED
+}
+
+enum SyncLogType {
+  HCM_BATCH
+}
+
+model BalanceSnapshot {
+  id            String         @id @default(cuid())
+  employeeId    String
+  locationId    String
+  availableDays Float
+  source        SnapshotSource
+  hcmVersion    String?
+  lastSyncedAt  DateTime
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@unique([employeeId, locationId])
+}
+
+model TimeOffRequest {
+  id             String               @id @default(cuid())
+  employeeId     String
+  locationId     String
+  days           Float
+  startDate      DateTime
+  endDate        DateTime
+  status         TimeOffRequestStatus
+  hcmReferenceId String?
+  failureReason  String?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+}
+
+model SyncLog {
+  id        String        @id @default(cuid())
+  type      SyncLogType
+  status    SyncLogStatus
+  message   String?
+  createdAt DateTime      @default(now())
+}
+
+model IdempotencyKey {
+  id             String   @id @default(cuid())
+  key            String
+  method         String
+  path           String
+  requestHash    String
+  responseStatus Int
+  responseBody   String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([key, method, path])
+}
